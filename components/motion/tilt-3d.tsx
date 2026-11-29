@@ -42,7 +42,7 @@ export function Tilt3D({ children, className, maxTilt = 7 }: Tilt3DProps) {
 
       if (glareRef.current) {
         glareRef.current.style.opacity = "1"
-        glareRef.current.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, oklch(0.78 0.095 78 / 0.14), transparent 60%)`
+        glareRef.current.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, oklch(0.76 0.115 228 / 0.15), transparent 60%)`
       }
     }
 

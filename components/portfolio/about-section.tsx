@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 
-import { PortraitPlaceholder } from "@/components/portfolio/portrait-placeholder"
-import { Separator } from "@/components/ui/separator"
-import { PORTFOLIO_PROFILE } from "@/lib/data/portfolio"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { ABOUT_CONTENT, PORTFOLIO_PROFILE } from "@/lib/data/portfolio"
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap"
 
 export function AboutSection() {
@@ -14,15 +15,15 @@ export function AboutSection() {
     () => {
       if (prefersReducedMotion()) return
 
-      gsap.from("[data-about-item]", {
-        y: 24,
+      gsap.from("[data-about-reveal]", {
+        y: 22,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
+        duration: 0.75,
+        stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 78%",
+          start: "top 80%",
           once: true,
         },
       })
@@ -34,48 +35,79 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="border-b border-border/60 py-24 md:py-32"
+      className="border-b border-border/80 py-20 md:py-24"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-12">
-        <div data-about-item className="lg:col-span-5">
-          <PortraitPlaceholder />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div data-about-reveal className="mb-10 space-y-2">
+          <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+            Introduction
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {ABOUT_CONTENT.heading}
+          </h2>
         </div>
 
-        <div className="space-y-8 lg:col-span-7">
-          <div data-about-item className="space-y-3">
-            <p className="font-mono text-xs tracking-[0.2em] text-primary uppercase">
-              01 · Profile &amp; Philosophy
-            </p>
-            <h2 className="font-serif text-3xl leading-tight font-medium tracking-tight text-foreground sm:text-4xl">
-              {PORTFOLIO_PROFILE.about.heading}
-            </h2>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left Column: Photo + Multidisciplinary Pillars */}
+          <div data-about-reveal className="space-y-6 lg:col-span-4">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+              <Image
+                src={PORTFOLIO_PROFILE.portrait.src}
+                alt={PORTFOLIO_PROFILE.portrait.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 360px"
+                className="object-cover object-top"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {ABOUT_CONTENT.pillars.map((pillar) => (
+                <Card
+                  key={pillar.title}
+                  className="border-border/80 bg-card/80"
+                >
+                  <CardContent className="p-3.5">
+                    <p className="text-xs font-semibold text-primary">
+                      {pillar.title}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
+                      {pillar.detail}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
-          <div
-            data-about-item
-            className="space-y-4 text-base leading-relaxed text-muted-foreground"
-          >
-            {PORTFOLIO_PROFILE.about.paragraphs.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <Separator className="bg-border/70" />
-
-          <div
-            data-about-item
-            className="grid gap-6 sm:grid-cols-3"
-          >
-            {PORTFOLIO_PROFILE.about.highlights.map((item) => (
-              <div key={item.label} className="space-y-1">
-                <p className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
-                  {item.label}
+          {/* Right Column: Readable Story Blocks + Primary Interests */}
+          <div data-about-reveal className="space-y-6 lg:col-span-8">
+            <div className="space-y-4 rounded-2xl border border-border/80 bg-card/70 p-6 sm:p-8">
+              {ABOUT_CONTENT.paragraphs.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-sm leading-relaxed text-muted-foreground sm:text-base"
+                >
+                  {paragraph}
                 </p>
-                <p className="text-sm font-medium text-foreground">
-                  {item.value}
-                </p>
+              ))}
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                Primary Professional Interests
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {PORTFOLIO_PROFILE.primaryInterests.map((interest) => (
+                  <Badge
+                    key={interest}
+                    variant="outline"
+                    className="border-border bg-card/80 px-3 py-1 text-xs font-medium text-foreground"
+                  >
+                    {interest}
+                  </Badge>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>

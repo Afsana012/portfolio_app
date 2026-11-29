@@ -1,27 +1,38 @@
 import type { Metadata } from "next"
-import { Cormorant_Garamond, Geist_Mono, Inter } from "next/font/google"
+import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
-
-const fontSerif = Cormorant_Garamond({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-serif",
+  variable: "--font-sans",
 })
 
-const fontMono = Geist_Mono({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-heading",
 })
 
 export const metadata: Metadata = {
-  title: "Dil Afsana Swarna — Fullstack Developer",
+  title: "Dil Afsana Swarna | Full-Stack Engineer & CSE Undergraduate",
   description:
-    "Portfolio of Dil Afsana Swarna, a Fullstack Developer crafting resilient backend architectures and refined, tactile web interfaces.",
+    "Portfolio of Dil Afsana Swarna, Full-Stack Engineer at Zephlo and Computer Science and Engineering undergraduate at United International University, featuring software development projects, research, academic achievements, and creative experiences.",
+  openGraph: {
+    title: "Dil Afsana Swarna | Full-Stack Engineer & CSE Undergraduate",
+    description:
+      "Portfolio of Dil Afsana Swarna, Full-Stack Engineer at Zephlo and CSE undergraduate at United International University (UIU).",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dil Afsana Swarna | Full-Stack Engineer & CSE Undergraduate",
+    description:
+      "Full-Stack Engineer at Zephlo & CSE Undergraduate at UIU — Software Engineering, AI/ML Research, and Creative Leadership.",
+  },
 }
 
 export default function RootLayout({
@@ -35,13 +46,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        fontSerif.variable,
-        fontMono.variable,
-        "font-sans",
-        inter.variable
+        plusJakartaSans.variable,
+        inter.variable,
+        "font-sans"
       )}
     >
-      <body className="min-h-screen bg-background text-foreground selection:bg-primary/20 selection:text-foreground">
+      <body className="min-h-screen bg-background text-foreground selection:bg-primary/25 selection:text-foreground">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

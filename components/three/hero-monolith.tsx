@@ -26,8 +26,10 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
 
     const width = container.clientWidth || 420
     const height = container.clientHeight || 420
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100)
-    camera.position.set(0, 0, 5.2)
+    const aspect = width / height
+    const camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 100)
+    const baseZ = 6.0
+    camera.position.set(0, 0, aspect < 1 ? baseZ / aspect : baseZ)
 
     let renderer: THREE.WebGLRenderer
     try {
@@ -46,23 +48,23 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
     container.innerHTML = ""
     container.appendChild(renderer.domElement)
 
-    // Lighting tailored for obsidian + champagne gold or alabaster + bronze
+    // Lighting tailored for Oxford slate-navy + sky blue or mist pearl + cerulean
     const ambientLight = new THREE.AmbientLight(
-      isDark ? 0xfff5e4 : 0xffffff,
-      isDark ? 0.55 : 0.9
+      isDark ? 0xe0f2fe : 0xffffff,
+      isDark ? 0.65 : 0.95
     )
     scene.add(ambientLight)
 
     const keyLight = new THREE.DirectionalLight(
-      isDark ? 0xe5c27b : 0xa67c3b,
-      isDark ? 2.4 : 1.8
+      isDark ? 0x38bdf8 : 0x0284c7,
+      isDark ? 2.5 : 2.0
     )
     keyLight.position.set(4, 5, 6)
     scene.add(keyLight)
 
     const rimLight = new THREE.DirectionalLight(
-      isDark ? 0x8ea4d2 : 0x5c5245,
-      isDark ? 1.1 : 0.8
+      isDark ? 0xbae6fd : 0x334155,
+      isDark ? 1.2 : 0.85
     )
     rimLight.position.set(-5, -3, -4)
     scene.add(rimLight)
@@ -73,9 +75,9 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
     // 1. Faceted inner monolith
     const coreGeo = new THREE.IcosahedronGeometry(1.18, 0)
     const coreMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0x15161c : 0xe8e1d5,
-      metalness: isDark ? 0.85 : 0.35,
-      roughness: isDark ? 0.22 : 0.38,
+      color: isDark ? 0x0f172a : 0xdbeafe,
+      metalness: isDark ? 0.82 : 0.35,
+      roughness: isDark ? 0.22 : 0.35,
       flatShading: true,
     })
     const coreMesh = new THREE.Mesh(coreGeo, coreMat)
@@ -85,17 +87,17 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
     const cageGeo = new THREE.IcosahedronGeometry(1.48, 0)
     const cageEdges = new THREE.EdgesGeometry(cageGeo)
     const cageMat = new THREE.LineBasicMaterial({
-      color: isDark ? 0xd6b472 : 0x8e6b38,
+      color: isDark ? 0x38bdf8 : 0x0284c7,
       transparent: true,
-      opacity: isDark ? 0.65 : 0.72,
+      opacity: isDark ? 0.72 : 0.75,
     })
     const cageLines = new THREE.LineSegments(cageEdges, cageMat)
     group.add(cageLines)
 
     // 3. Precision orbital ring
-    const ringGeo = new THREE.TorusGeometry(1.92, 0.012, 16, 120)
+    const ringGeo = new THREE.TorusGeometry(1.78, 0.012, 16, 120)
     const ringMat = new THREE.MeshStandardMaterial({
-      color: isDark ? 0xd6b472 : 0x8e6b38,
+      color: isDark ? 0x7dd3fc : 0x0369a1,
       metalness: 0.9,
       roughness: 0.2,
     })
@@ -123,7 +125,9 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
         const w = entry.contentRect.width
         const h = entry.contentRect.height
         if (w > 0 && h > 0) {
-          camera.aspect = w / h
+          const nextAspect = w / h
+          camera.aspect = nextAspect
+          camera.position.z = nextAspect < 1 ? baseZ / nextAspect : baseZ
           camera.updateProjectionMatrix()
           renderer.setSize(w, h)
         }
@@ -185,7 +189,7 @@ export function HeroMonolith({ className }: HeroMonolithProps) {
       ref={containerRef}
       aria-hidden="true"
       className={cn(
-        "relative h-[320px] w-full select-none sm:h-[420px] lg:h-[480px]",
+        "relative h-[320px] w-full select-none sm:h-[420px] lg:h-[460px]",
         className
       )}
     />
