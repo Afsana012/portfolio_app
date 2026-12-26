@@ -105,7 +105,7 @@ export function EducationSection() {
                     className="gap-1.5 border-primary/40 bg-primary/10 px-3 py-1 text-primary"
                   >
                     <Award className="h-3.5 w-3.5" />
-                    <span>Current CGPA: {university.cgpa}</span>
+                    <span>{university.scholarship}</span>
                   </Badge>
                   <Badge
                     variant="outline"

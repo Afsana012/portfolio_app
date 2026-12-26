@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Dialog } from "@base-ui/react/dialog"
 import Image from "next/image"
 import { ArrowUpRight, Eye, FolderGit2, Layers, Users, X } from "lucide-react"
 
@@ -48,17 +49,6 @@ export function ProjectsSection() {
     },
     { scope: sectionRef }
   )
-
-  React.useEffect(() => {
-    if (!selectedProject) return
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setSelectedProject(null)
-      }
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [selectedProject])
 
   return (
     <section
@@ -113,7 +103,10 @@ export function ProjectsSection() {
                 data-project-card
                 className={cn(isPrimaryFeatured && "md:col-span-2")}
               >
-                <Tilt3D maxTilt={isPrimaryFeatured ? 2.5 : 4} className="h-full">
+                <Tilt3D
+                  maxTilt={isPrimaryFeatured ? 2.5 : 4}
+                  className="h-full"
+                >
                   <Card
                     className={cn(
                       "group flex h-full flex-col overflow-hidden border-border/90 bg-card/90 transition-colors hover:border-primary/50",
@@ -297,207 +290,209 @@ export function ProjectsSection() {
       </div>
 
       {/* Accessible Project Case Study Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/85 p-4 backdrop-blur-md"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-6 flex items-start justify-between gap-4 border-b border-border/80 pb-4">
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-primary">
-                  <span className="font-semibold">{selectedProject.category}</span>
-                  <span>·</span>
-                  <span>{selectedProject.status}</span>
+      <Dialog.Root
+        open={selectedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProject(null)
+        }}
+      >
+        {selectedProject && (
+          <Dialog.Portal>
+            <Dialog.Backdrop className="fixed inset-0 z-50 bg-background/85 backdrop-blur-md" />
+            <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 max-h-[88vh] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8">
+              <div className="mb-6 flex items-start justify-between gap-4 border-b border-border/80 pb-4">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-primary">
+                    <span className="font-semibold">
+                      {selectedProject.category}
+                    </span>
+                    <span>·</span>
+                    <span>{selectedProject.status}</span>
+                  </div>
+                  <Dialog.Title className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    {selectedProject.title}
+                  </Dialog.Title>
+                  {selectedProject.subtitle && (
+                    <p className="text-sm text-muted-foreground">
+                      {selectedProject.subtitle}
+                    </p>
+                  )}
                 </div>
-                <h3
-                  id="project-modal-title"
-                  className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Close project details"
+                  onClick={() => setSelectedProject(null)}
+                  className="shrink-0 rounded-full"
                 >
-                  {selectedProject.title}
-                </h3>
-                {selectedProject.subtitle && (
-                  <p className="text-sm text-muted-foreground">
-                    {selectedProject.subtitle}
-                  </p>
-                )}
+                  <X className="h-4 w-4" />
+                </Button>
               </div>
 
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                aria-label="Close project details"
-                onClick={() => setSelectedProject(null)}
-                className="shrink-0 rounded-full"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
+              <div className="space-y-6 text-sm">
+                {/* Metadata Row */}
+                <div className="grid gap-3 rounded-xl border border-border/80 bg-background/60 p-4 sm:grid-cols-2">
+                  {selectedProject.course && (
+                    <div>
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                        Course / Context
+                      </p>
+                      <p className="mt-0.5 text-xs text-foreground">
+                        {selectedProject.course}
+                      </p>
+                    </div>
+                  )}
+                  {selectedProject.myRole && (
+                    <div>
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                        My Role
+                      </p>
+                      <p className="mt-0.5 text-xs text-foreground">
+                        {selectedProject.myRole}
+                      </p>
+                    </div>
+                  )}
+                  {selectedProject.team && (
+                    <div>
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                        Team
+                      </p>
+                      <p className="mt-0.5 text-xs text-foreground">
+                        {selectedProject.team} ({selectedProject.teamSize})
+                      </p>
+                    </div>
+                  )}
+                  {selectedProject.supervisor && (
+                    <div>
+                      <p className="text-[11px] font-semibold text-muted-foreground uppercase">
+                        Supervisor
+                      </p>
+                      <p className="mt-0.5 text-xs text-foreground">
+                        {selectedProject.supervisor}
+                      </p>
+                    </div>
+                  )}
+                </div>
 
-            <div className="space-y-6 text-sm">
-              {/* Metadata Row */}
-              <div className="grid gap-3 rounded-xl border border-border/80 bg-background/60 p-4 sm:grid-cols-2">
-                {selectedProject.course && (
-                  <div>
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase">
-                      Course / Context
-                    </p>
-                    <p className="mt-0.5 text-xs text-foreground">
-                      {selectedProject.course}
-                    </p>
-                  </div>
-                )}
-                {selectedProject.myRole && (
-                  <div>
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase">
-                      My Role
-                    </p>
-                    <p className="mt-0.5 text-xs text-foreground">
-                      {selectedProject.myRole}
-                    </p>
-                  </div>
-                )}
-                {selectedProject.team && (
-                  <div>
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase">
-                      Team
-                    </p>
-                    <p className="mt-0.5 text-xs text-foreground">
-                      {selectedProject.team} ({selectedProject.teamSize})
-                    </p>
-                  </div>
-                )}
-                {selectedProject.supervisor && (
-                  <div>
-                    <p className="text-[11px] font-semibold text-muted-foreground uppercase">
-                      Supervisor
-                    </p>
-                    <p className="mt-0.5 text-xs text-foreground">
-                      {selectedProject.supervisor}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                  Overview
-                </h4>
-                <p className="leading-relaxed text-muted-foreground">
-                  {selectedProject.summary}
-                </p>
-              </div>
-
-              {selectedProject.problemStatement && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    Problem Statement
+                    Overview
                   </h4>
                   <p className="leading-relaxed text-muted-foreground">
-                    {selectedProject.problemStatement}
+                    {selectedProject.summary}
                   </p>
                 </div>
-              )}
 
-              {selectedProject.workflow && (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    Proposed System Workflow
-                  </h4>
-                  <p className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 text-xs font-medium text-primary">
-                    {selectedProject.workflow.join(" → ")}
-                  </p>
-                </div>
-              )}
+                {selectedProject.problemStatement && (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      Problem Statement
+                    </h4>
+                    <p className="leading-relaxed text-muted-foreground">
+                      {selectedProject.problemStatement}
+                    </p>
+                  </div>
+                )}
 
-              {selectedProject.features && (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    {selectedProject.status === "Ongoing"
-                      ? "Proposed Features"
-                      : "Documented Features"}
-                  </h4>
-                  <ul className="grid gap-1.5 sm:grid-cols-2">
-                    {selectedProject.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2 text-xs text-muted-foreground"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                {selectedProject.workflow && (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      Proposed System Workflow
+                    </h4>
+                    <p className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 text-xs font-medium text-primary">
+                      {selectedProject.workflow.join(" → ")}
+                    </p>
+                  </div>
+                )}
 
-              {selectedProject.stackGroups ? (
-                <div className="space-y-3">
-                  <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    Team Project Technology Stack
-                  </h4>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {selectedProject.stackGroups.map((grp) => (
-                      <div
-                        key={grp.label}
-                        className="rounded-xl border border-border/80 bg-background/60 p-3"
-                      >
-                        <p className="mb-2 text-[11px] font-semibold text-foreground">
-                          {grp.label}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {grp.items.map((item) => (
-                            <Badge
-                              key={item}
-                              variant="outline"
-                              className="text-[11px] font-normal"
-                            >
-                              {item}
-                            </Badge>
-                          ))}
+                {selectedProject.features && (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      {selectedProject.status === "Ongoing"
+                        ? "Proposed Features"
+                        : "Documented Features"}
+                    </h4>
+                    <ul className="grid gap-1.5 sm:grid-cols-2">
+                      {selectedProject.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-start gap-2 text-xs text-muted-foreground"
+                        >
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {selectedProject.stackGroups ? (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      Team Project Technology Stack
+                    </h4>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {selectedProject.stackGroups.map((grp) => (
+                        <div
+                          key={grp.label}
+                          className="rounded-xl border border-border/80 bg-background/60 p-3"
+                        >
+                          <p className="mb-2 text-[11px] font-semibold text-foreground">
+                            {grp.label}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {grp.items.map((item) => (
+                              <Badge
+                                key={item}
+                                variant="outline"
+                                className="text-[11px] font-normal"
+                              >
+                                {item}
+                              </Badge>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
-                    Confirmed Focus &amp; Technologies
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedProject.stack.map((item) => (
-                      <Badge key={item} variant="secondary" className="text-xs">
-                        {item}
-                      </Badge>
-                    ))}
+                ) : (
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      Confirmed Focus &amp; Technologies
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedProject.stack.map((item) => (
+                        <Badge
+                          key={item}
+                          variant="secondary"
+                          className="text-xs"
+                        >
+                          {item}
+                        </Badge>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {selectedProject.contributionNote && (
-                <p className="rounded-xl border border-border/80 bg-background/60 p-3.5 text-xs text-muted-foreground">
-                  <strong className="text-foreground">Contribution: </strong>
-                  {selectedProject.contributionNote}
-                </p>
-              )}
+                {selectedProject.contributionNote && (
+                  <p className="rounded-xl border border-border/80 bg-background/60 p-3.5 text-xs text-muted-foreground">
+                    <strong className="text-foreground">Contribution: </strong>
+                    {selectedProject.contributionNote}
+                  </p>
+                )}
 
-              {selectedProject.disclaimer && (
-                <p className="text-xs text-muted-foreground italic">
-                  {selectedProject.disclaimer}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+                {selectedProject.disclaimer && (
+                  <p className="text-xs text-muted-foreground italic">
+                    {selectedProject.disclaimer}
+                  </p>
+                )}
+              </div>
+            </Dialog.Popup>
+          </Dialog.Portal>
+        )}
+      </Dialog.Root>
     </section>
   )
 }

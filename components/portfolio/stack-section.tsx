@@ -233,7 +233,7 @@ export function StackSection() {
             variant="outline"
             size="sm"
             onClick={() => setShowAdditional((prev) => !prev)}
-            className="gap-2 rounded-full border-border bg-card/80 text-xs"
+            className="h-auto min-h-7 max-w-full shrink gap-2 rounded-full border-border bg-card/80 py-1.5 text-xs whitespace-normal"
           >
             <span>
               {showAdditional

@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next"
 
+import { SITE_URL } from "@/lib/site"
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  if (!siteUrl) {
+  if (!SITE_URL) {
     return []
   }
 
   return [
     {
-      url: siteUrl,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

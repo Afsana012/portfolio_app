@@ -162,11 +162,11 @@ export const PORTFOLIO_PROFILE = {
 
 export const PROFESSIONAL_STATS = [
   {
-    id: "cgpa",
-    numericValue: 3.51,
+    id: "public-exams",
+    numericValue: 5.0,
     decimals: 2,
-    suffix: " / 4.00",
-    label: "Current CGPA",
+    suffix: " / 5.00",
+    label: "HSC & SSC GPA",
   },
   {
     id: "highest-gpa",
@@ -249,7 +249,7 @@ export const EDUCATION_DATA = {
     location: "Dhaka, Bangladesh",
     duration: "2023 – 2027 (Expected)",
     specialization: "Software Engineering",
-    cgpa: "3.51 / 4.00",
+    scholarship: "50% Merit Scholarship",
     highestTrimesterGpa: "4.00 / 4.00",
     academicStatus: "Undergraduate",
     curriculum: "138 Credits",

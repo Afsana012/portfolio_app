@@ -42,6 +42,7 @@ export function ContactSection() {
   const [submitting, setSubmitting] = React.useState(false)
 
   const { contact, cvUrl } = PORTFOLIO_PROFILE
+  const canSend = Boolean(contact.formEndpoint || contact.email)
 
   useGSAP(
     () => {
@@ -89,10 +90,10 @@ export function ContactSection() {
     }
 
     if (!contact.formEndpoint) {
-      setStatus({
-        type: "error",
-        text: "Direct form delivery is not yet connected to a backend endpoint. Configure contact.formEndpoint or contact.email in lib/data/portfolio.ts.",
-      })
+      if (contact.email) {
+        const body = `${formData.message}\n\n${formData.name} (${formData.email})`
+        window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(body)}`
+      }
       return
     }
 
@@ -277,7 +278,11 @@ export function ContactSection() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  <form
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-4"
+                  >
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1.5">
                         <label
@@ -391,10 +396,16 @@ export function ContactSection() {
                       </div>
                     )}
 
+                    {!canSend && (
+                      <p className="text-xs text-muted-foreground">
+                        The contact form isn&apos;t available yet.
+                      </p>
+                    )}
+
                     <Button
                       type="submit"
                       size="lg"
-                      disabled={submitting}
+                      disabled={submitting || !canSend}
                       className="gap-2 rounded-full px-6"
                     >
                       <Send className="h-4 w-4" />

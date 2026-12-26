@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { SITE_URL } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({
@@ -17,6 +18,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: "Dil Afsana Swarna | Full-Stack Engineer & CSE Undergraduate",
   description:
     "Portfolio of Dil Afsana Swarna, Full-Stack Engineer at Zephlo and Computer Science and Engineering undergraduate at United International University, featuring software development projects, research, academic achievements, and creative experiences.",

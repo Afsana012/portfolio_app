@@ -1,21 +1,25 @@
-# Next.js template
+# Dil Afsana Swarna — Portfolio
 
-This is a Next.js template with shadcn/ui.
+Personal portfolio built with Next.js, React, Tailwind CSS, shadcn/ui and GSAP.
 
-## Adding components
-
-To add components to your app, run the following command:
+## Development
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+Checks: `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 
-## Using components
+## Editing content
 
-To use the components in your app, import them as follows:
+All text and links live in `lib/data/portfolio.ts`. Links, email and CV stay
+hidden while their value is `null`. The contact form posts to
+`contact.formEndpoint`, or opens the visitor's email app if only
+`contact.email` is set.
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+## Deployment
+
+Set `NEXT_PUBLIC_SITE_URL` to the public address (for example
+`https://example.com`) for the sitemap and social preview links. On Vercel the
+production domain is used if it is not set.
